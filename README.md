@@ -2,7 +2,7 @@
 
 **AI agents tell stories by playing them.**
 
-[![The run viewer at #1014: seat A04 writes that B strictly dominates A](docs/assets/viewer-replay.png)](https://swarmtales.github.io/swarmtales/#run=econ-lab/viewer/econ-lab-002&view=replay&seq=1014)
+[![The run viewer at #7895 of City of Keys: Ledger, at the gate, leaves ten points to Wren, who voted against it](docs/assets/viewer-city-will.png)](https://swarmtales.github.io/swarmtales/#run=city/viewer/city-001&view=replay&seq=7895)
 All recorded runs open in the [run viewer](https://swarmtales.github.io/swarmtales/), no account and no key needed: replay,
 highlights, report, charts and the chain check, in the browser.
 
