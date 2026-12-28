@@ -7,24 +7,21 @@
  * the result. With a spend ledger the run's cap is reserved before the folder is opened and settled after the scan.
  * The key broker is created here and handed to `createModelSource` only; everything else gets `broker.redact`.
  */
-import { readFileSync } from "node:fs";
-import { findPackageJSON } from "node:module";
 import { basename, relative, resolve } from "node:path";
 import { jsonHash } from "@swarmtales/chain";
 import { formatIssue, redactSecrets, redactValue, SwtError, type AskModel, type DriverTable, type EventSink, type Kernel, type PromptLookup, type Redact, type RunEnd, type RunManifest, type SwtIssue } from "@swarmtales/contracts";
 import { createDirectorDrivers, createReviewPort, DIRECTOR_RECORDS, REVIEW_RECORDS } from "@swarmtales/engine";
 import { createKernel } from "@swarmtales/kernel";
-import { createAsker, createCostMeter, createKeyBroker, createModelDrivers, createToolDirector, DIRECTOR_MODEL_RECORDS, createModelSource, createProviderRegistry, REQUEST_TIMEOUT_MS, RESIDENT_DRIVER, RESIDENT_RECORDS, resolveModelSettings, parseSavedSessions, type CostMeter, type KeyBroker, type ModelSettings, type ModelSource, type SavedSessions, type Spend } from "@swarmtales/models";
+import { createAsker, createCostMeter, createKeyBroker, createModelDrivers, createToolDirector, DIRECTOR_MODEL_RECORDS, RESIDENT_DRIVER, RESIDENT_RECORDS, parseSavedSessions, type CostMeter, type KeyBroker, type ModelSettings, type ModelSource, type SavedSessions, type Spend } from "@swarmtales/models";
 import { nextRunFolder, openRunFolder, verifyRun, type RunFolder, type RunVerdict } from "@swarmtales/runlog";
 import { DIRECTOR_TAKE, type ResolvedGame } from "@swarmtales/sdk";
-import { Type } from "typebox";
-import { Parse } from "typebox/value";
 import { loopOf, pauseEvent, runManifest, type LoopOptions } from "./assembly.ts";
-import { actorModels, type ActorModels } from "./director-models.ts";
+import type { ActorModels } from "./director-models.ts";
 import type { LiveFlags } from "./flags.ts";
 import { handOf } from "./hand.ts";
 import { scanFolder } from "./leak-scan.ts";
 import { openLedger } from "./ledger.ts";
+import { modelOf, modelled, settingsOf } from "./live-models.ts";
 import type { HandSource, LoopStop } from "./loop.ts";
 import type { CliIo } from "./main.ts";
 import type { LiveResume } from "./live-resume.ts";
@@ -34,10 +31,7 @@ import { folderTexts, played, resolveFile, runFacts, whyOf, type RunInput } from
 import { handLine, type HandCount } from "./watch.ts";
 import { confirmatoryDirty, readSourceTree, treeFacts, treeRefused, type SourceTree } from "./tree.ts";
 
-const Pinned = Type.Object(
-	{ dependencies: Type.Object({ "@earendil-works/pi-ai": Type.String({ description: "The exact version of the provider library" }) }, { description: "The dependencies of the models package" }) },
-	{ description: "The `package.json` of the models package, as far as the price table is named from it" },
-);
+export type { ManifestModel } from "./live-models.ts";
 
 /**
  * What a live run is made of: the game file and the flags, the environment record and, for a test or an
@@ -59,9 +53,6 @@ export interface LiveInput extends RunInput, LiveFlags {
 	/** Set for a live resume (`swt resume --budget`): what the run goes on from. */
 	readonly resumed?: LiveResume;
 }
-
-/** The model of an actor as the manifest names it. @public */
-export type ManifestModel = NonNullable<RunManifest["actors"][number]["model"]>;
 
 /**
  * What a live run came to.
@@ -101,38 +92,6 @@ export function confirmatoryAlone(): SwtIssue {
 		why: "A confirmatory run is pooled with the other runs of its plan, and the plan is the committed specification of an experiment.",
 		fix: "Run it through `swt experiment run`, or use `--purpose pilot` or `exploratory` for a single run.",
 	};
-}
-
-// The price table that computes the cost: the provider library at the version the models package pins.
-function pricing(): string {
-	const raw: unknown = JSON.parse(readFileSync(findPackageJSON("@swarmtales/models", import.meta.url) ?? "", "utf8"));
-	return `pi-ai@${Parse(Pinned, raw).dependencies["@earendil-works/pi-ai"]}`;
-}
-
-// The actors a model plays: neither the Human Hand nor the script, which is no model actor (P483).
-const modelled = ({ kind }: { readonly kind: string }): boolean => kind !== "human" && kind !== "script";
-
-function modelOf(settings: ModelSettings): ManifestModel {
-	const params = { temperature: "provider-default", topP: "provider-default", maxOutputTokens: settings.maxOutputTokens, thinking: settings.thinking } as const;
-	return { provider: settings.provider, requestedId: settings.requestedId, resolvedId: settings.modelId, params, pricing: pricing() };
-}
-
-// The model of the run: command line, then environment, then the game; a Director's by `actorModels`. `SWT-X001` when a provider has no key, also with a source of the caller's.
-function settingsOf(input: LiveInput, game: ResolvedGame, broker: KeyBroker): { readonly settings: ModelSettings; readonly source: ModelSource; readonly actors: ActorModels } {
-	const registry = createProviderRegistry();
-	const overrides = { ...(input.provider === undefined ? {} : { provider: input.provider }), ...(input.modelId === undefined ? {} : { modelId: input.modelId }), ...(input.thinking === undefined ? {} : { thinking: input.thinking }) };
-	const env = { ...(input.env.SWT_PROVIDER === undefined ? {} : { SWT_PROVIDER: input.env.SWT_PROVIDER }), ...(input.env.SWT_MODEL === undefined ? {} : { SWT_MODEL: input.env.SWT_MODEL }) };
-	const settings = resolveModelSettings(overrides, env, game.data.model, registry);
-	broker.auth(settings.provider);
-	const make = (chosen: ModelSettings): ModelSource => {
-		broker.auth(chosen.provider);
-		return input.source ?? createModelSource(chosen, registry, broker);
-	};
-	const actors = actorModels(game, input.directorModels ?? {}, { settings, source: input.source ?? createModelSource(settings, registry, broker) }, make, registry);
-	const { source } = actors;
-	// `SWT-X007` comes from `bind`: every actor a model plays is bound once here and the binding dropped, so a model without a price is refused before the run folder exists.
-	for (const actor of game.definition.actors.filter(modelled)) source.bind(actor.id, { maxOutputTokens: settings.maxOutputTokens, timeoutMs: REQUEST_TIMEOUT_MS });
-	return { settings, source, actors };
 }
 
 interface Outcome {
