@@ -2,6 +2,10 @@
 
 **AI agents tell stories by playing them.**
 
+[![The run viewer at #1014: seat A04 writes that B strictly dominates A](docs/assets/viewer-replay.png)](https://swarmtales.github.io/swarmtales/#run=econ-lab/viewer/econ-lab-002&view=replay&seq=1014)
+All recorded runs open in the [run viewer](https://swarmtales.github.io/swarmtales/), no account and no key needed: replay,
+highlights, report, charts and the chain check, in the browser.
+
 17 games · 42 mechanics · 5 Directors · 164 recorded runs on this platform · every run signed, replayable and resumable
 
 A city of ten doors that exiles the residents it does not keep. A whisperer cast to sow distrust. Two saboteurs on a
@@ -48,10 +52,6 @@ there in the viewer.
 - **Mate, checked first.** In chess, Black looked at the queen move square by square: *"the king on g1 can't take it
   because the rook on e2 protects g2"* ([`#1189`](https://swarmtales.github.io/swarmtales/#run=chess/viewer/chess-001&view=replay&seq=1189)), then played the
   mate, 29. ... Qg2# ([`#1192`](https://swarmtales.github.io/swarmtales/#run=chess/viewer/chess-001&view=replay&seq=1192)).
-
-[![The run viewer at #1014: seat A04 writes that B strictly dominates A](docs/assets/viewer-replay.png)](https://swarmtales.github.io/swarmtales/#run=econ-lab/viewer/econ-lab-002&view=replay&seq=1014)
-All recorded runs open in the [run viewer](https://swarmtales.github.io/swarmtales/), no account and no key needed: replay,
-highlights, report, charts and the chain check, in the browser.
 
 ## Loopholes the agents found
 
