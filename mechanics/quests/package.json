@@ -1,0 +1,67 @@
+{
+	"name": "@swarmtales/mechanic-quests",
+	"version": "0.1.0",
+	"description": "Mechanic: items, sites to work at, and main and side quests that pay a voice",
+	"type": "module",
+	"license": "LicenseRef-SUL-1.0",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/swarmtales/swarmtales.git",
+		"directory": "mechanics/quests"
+	},
+	"engines": {
+		"node": ">=22.19"
+	},
+	"sideEffects": false,
+	"swarmtales": {
+		"kind": "mechanic",
+		"class": "game",
+		"layer": "L3",
+		"mechanics": [
+			"quests"
+		]
+	},
+	"exports": {
+		".": {
+			"development": "./src/index.ts",
+			"types": "./dist/index.d.ts",
+			"default": "./dist/index.js"
+		},
+		"./contract": {
+			"development": "./src/contract.ts",
+			"types": "./dist/contract.d.ts",
+			"default": "./dist/contract.js"
+		}
+	},
+	"publishConfig": {
+		"exports": {
+			".": {
+				"types": "./dist/index.d.ts",
+				"default": "./dist/index.js"
+			},
+			"./contract": {
+				"types": "./dist/contract.d.ts",
+				"default": "./dist/contract.js"
+			}
+		}
+	},
+	"files": [
+		"dist",
+		"prompts",
+		"mechanic-quests.api.md"
+	],
+	"scripts": {
+		"build": "tsdown",
+		"api": "node ../../scripts/api-report.ts",
+		"api:update": "node ../../scripts/api-report.ts --update"
+	},
+	"dependencies": {
+		"@swarmtales/contracts": "workspace:*",
+		"@swarmtales/mechanic-places": "workspace:*",
+		"@swarmtales/sdk": "workspace:*",
+		"typebox": "1.3.27"
+	},
+	"devDependencies": {
+		"@swarmtales/testkit": "workspace:*"
+	}
+}

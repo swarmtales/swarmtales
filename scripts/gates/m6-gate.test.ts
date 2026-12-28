@@ -32,8 +32,8 @@ interface Baseline {
 	readonly side: "before" | "after";
 }
 
-/** The games of the games list that the 1.0 list does not count (sample 1 and the slice of M3). */
-const NOT_COUNTED: ReadonlySet<string> = new Set(["hello", "city-slice"]);
+/** The games of the games list that the 1.0 list does not count: sample 1, the slice of M3, and Shardlands, which joined after the fifteen games were fixed and has no played live run yet (#27). */
+const NOT_COUNTED: ReadonlySet<string> = new Set(["hello", "city-slice", "shardlands"]);
 
 /** The folder name of morris before the rename, which the data path of its baseline keeps (4.3). */
 const OLD_MORRIS = RENAMES.find((entry) => entry.to === "morris")?.from ?? "morris";

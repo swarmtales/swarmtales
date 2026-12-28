@@ -33,6 +33,10 @@ issues land.
 | [`morris-referee`](morris-referee/README.md) | morris teams (M4) |
 | [`convoy`](convoy/README.md) | Convoy (M4) |
 | [`salt-market`](salt-market/README.md) | Salt Market (M4) |
+| [`places`](places/README.md) | Shardlands (#23) |
+| [`quests`](quests/README.md) | Shardlands (#24) |
+| [`reckoning`](reckoning/README.md) | Shardlands (#25) |
+| [`omens`](omens/README.md) | Shardlands (#26) |
 | [`market`](market/README.md) | no game yet: a price feed and paper portfolios (#11) |
 
 The first five of the city slice are base mechanics; `puzzles`, `court` and the twelve of M4 are game mechanics. `exile` names no

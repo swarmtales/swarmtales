@@ -569,6 +569,31 @@ importers:
         specifier: workspace:*
         version: link:../../packages/testkit
 
+  games/shardlands:
+    dependencies:
+      '@swarmtales/mechanic-omens':
+        specifier: workspace:*
+        version: link:../../mechanics/omens
+      '@swarmtales/mechanic-places':
+        specifier: workspace:*
+        version: link:../../mechanics/places
+      '@swarmtales/mechanic-quests':
+        specifier: workspace:*
+        version: link:../../mechanics/quests
+      '@swarmtales/mechanic-reckoning':
+        specifier: workspace:*
+        version: link:../../mechanics/reckoning
+      '@swarmtales/sdk':
+        specifier: workspace:*
+        version: link:../../packages/sdk
+      typebox:
+        specifier: 1.3.27
+        version: 1.3.27
+    devDependencies:
+      '@swarmtales/testkit':
+        specifier: workspace:*
+        version: link:../../packages/testkit
+
   games/tictactoe:
     dependencies:
       '@swarmtales/mechanic-consensus':
@@ -1388,6 +1413,28 @@ importers:
         specifier: workspace:*
         version: link:../../packages/testkit
 
+  mechanics/omens:
+    dependencies:
+      '@swarmtales/contracts':
+        specifier: workspace:*
+        version: link:../../packages/contracts
+      '@swarmtales/mechanic-places':
+        specifier: workspace:*
+        version: link:../places
+      '@swarmtales/mechanic-quests':
+        specifier: workspace:*
+        version: link:../quests
+      '@swarmtales/sdk':
+        specifier: workspace:*
+        version: link:../../packages/sdk
+      typebox:
+        specifier: 1.3.27
+        version: 1.3.27
+    devDependencies:
+      '@swarmtales/testkit':
+        specifier: workspace:*
+        version: link:../../packages/testkit
+
   mechanics/optimal-referee:
     dependencies:
       '@swarmtales/contracts':
@@ -1425,6 +1472,22 @@ importers:
       '@swarmtales/mechanic-ledger':
         specifier: workspace:*
         version: link:../ledger
+      '@swarmtales/testkit':
+        specifier: workspace:*
+        version: link:../../packages/testkit
+
+  mechanics/places:
+    dependencies:
+      '@swarmtales/contracts':
+        specifier: workspace:*
+        version: link:../../packages/contracts
+      '@swarmtales/sdk':
+        specifier: workspace:*
+        version: link:../../packages/sdk
+      typebox:
+        specifier: 1.3.27
+        version: 1.3.27
+    devDependencies:
       '@swarmtales/testkit':
         specifier: workspace:*
         version: link:../../packages/testkit
@@ -1516,6 +1579,25 @@ importers:
         specifier: workspace:*
         version: link:../../packages/testkit
 
+  mechanics/quests:
+    dependencies:
+      '@swarmtales/contracts':
+        specifier: workspace:*
+        version: link:../../packages/contracts
+      '@swarmtales/mechanic-places':
+        specifier: workspace:*
+        version: link:../places
+      '@swarmtales/sdk':
+        specifier: workspace:*
+        version: link:../../packages/sdk
+      typebox:
+        specifier: 1.3.27
+        version: 1.3.27
+    devDependencies:
+      '@swarmtales/testkit':
+        specifier: workspace:*
+        version: link:../../packages/testkit
+
   mechanics/receipts:
     dependencies:
       '@swarmtales/contracts':
@@ -1542,6 +1624,28 @@ importers:
       '@swarmtales/mechanic-puzzles':
         specifier: workspace:*
         version: link:../puzzles
+      '@swarmtales/sdk':
+        specifier: workspace:*
+        version: link:../../packages/sdk
+      typebox:
+        specifier: 1.3.27
+        version: 1.3.27
+    devDependencies:
+      '@swarmtales/testkit':
+        specifier: workspace:*
+        version: link:../../packages/testkit
+
+  mechanics/reckoning:
+    dependencies:
+      '@swarmtales/contracts':
+        specifier: workspace:*
+        version: link:../../packages/contracts
+      '@swarmtales/mechanic-places':
+        specifier: workspace:*
+        version: link:../places
+      '@swarmtales/mechanic-quests':
+        specifier: workspace:*
+        version: link:../quests
       '@swarmtales/sdk':
         specifier: workspace:*
         version: link:../../packages/sdk

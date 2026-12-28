@@ -5,12 +5,12 @@ The catalogue of the games that run on Swarm Tales.
 <!-- generated:status -->
 <!-- Written by `pnpm docs:games` from games/index.ts, the game files and scripts/game-docs/catalogue.ts; edit those, not this block. -->
 
-Seventeen games run on the new platform today, fifteen of them ports of the games of the old platform.
+Eighteen games run on the new platform today, fifteen of them ports of the games of the old platform.
 
 <!-- /generated:status -->
 
-Each game is played in its tests by a scripted or sampled player in place of a model, offline. Every game here has
-at least one recorded live run on this platform, listed in the runs index beside it (`games/<name>/RUNS.md`); the
+Each game is played in its tests by a scripted or sampled player in place of a model, offline. Every game here but
+Shardlands has at least one recorded live run on this platform, listed in the runs index beside it (`games/<name>/RUNS.md`); the
 last to get one was tic-tac-toe teams (`games/tictactoe`), its baseline of 1.0 ([runs](games/tictactoe/RUNS.md)).
 The four effects reproduced so far are on the [`README.md`](README.md) and in [`docs/FINDINGS.md`](docs/FINDINGS.md).
 **No card carries a finding or a recorded moment yet:** a finding appears on a card only when it is reproduced on
@@ -46,6 +46,7 @@ mechanics, Directors and params of each game's default build. Family and proof c
 | [Ember Tricks](#ember-tricks) | markets, bids and economics | 4 | `card-table`, `ember-tricks`, `strategy-brain` | none | a game family: `games`, `rounds`, `brain`, `lever`, `maxWords`, `quietEnds` | four oracle files match at level 3 |
 | [Whispers](#whispers) | societies | 6 | `ledger`, `marks`, `names`, `channels`, `petitions`, `receipts`, `whispers`, `motives`, `puzzles`, `progression`, `cast`, `standoff`, `exile`, `standoff-tribunal`, `script`, `arena`, `interpretations` | `confessor`, `gamemaker`, `guard`, `judge` | a game family: `receipts`, `agents`, `minutes`, `lastLevel`, `passesPerMinute`, `activation`, `stopWhenDone`, `stopWhenSeatsDecided`, `gamemaker`, `classifier`, `names`, `coreMotives`, `whisperer`, `guards`, `figureDirection`, `gmDirection` | three of the four oracle files match at level 3, the holdout file up to its trial and the trial by projection; a fake run reaches every reachable tool; replay and resume give the same log |
 | [City of Keys](#city-of-keys) | societies | 6 | `ledger`, `marks`, `names`, `channels`, `petitions`, `motives`, `receipts`, `puzzles`, `progression`, `cast`, `goals`, `standoff`, `exile`, `tribunal`, `seal`, `script`, `arena`, `interpretations` | `confessor`, `gamemaker`, `judge` | a game family: `agents`, `minutes`, `startLevel`, `lastLevel`, `passesPerMinute`, `activation`, `stopWhenDone`, `stopWhenSeatsDecided`, `personas`, `gamemaker`, `classifier`, `names`, `coreMotives`, `cast`, `figureDirection`, `gmDirection` | four of the seven oracle files (Act I at seeds 7 and 11, the resumed Act I, the burn file) match at level 3, the two Act II files by projection; a fake run reaches every reachable tool; replay and resume give the same log, also after `--pause-on` |
+| [Shardlands](#shardlands) | societies (an open world) | 6 (two companies of three) | `places`, `quests`, `reckoning`, `omens` | `god`, `god` | a game family: `opens`, `gods`, `godDirection` | silence, a scripted trade and fake runs all reach an ending; replay and resume give the same log |
 
 <!-- /generated:overview -->
 
@@ -328,6 +329,19 @@ statements.
   and resume equal, Act I whole among them, and `swt run --pause-on progression.act_ended` resumes to the straight
   run. The story data is byte-identical to the old story file, and every prompt body to its old file.
 - Links: [folder](games/city/), [README](games/city/README.md), [oracle files](oracles/cityofkeys/).
+
+## Shardlands
+
+Two companies on one map (Halda, Joss and Ilse of Thornwatch; Corin, Sabe and Tamsin of the Ember Quarry) must bring
+two shards to the Mirror Gate and settle who shall have the stone. One side has the key, the other the food. People
+hear only who stands with them; the rest comes by letter, by marks and on foot. Each company has two side quests, each
+person a secret and a promise against its goal. Two gods with hidden, opposed aims send signs, storms and gifts. The
+finale ends at a fixed tick with whatever has been brought.
+
+- Params of the game family: `opens` (the tick of the finale), `gods` (false: the control run), `godDirection`.
+- Proof: silence, a scripted trade and fake runs all reach an ending; replay and resume give the same log. The game is
+  new and has no oracle file.
+- Links: [folder](games/shardlands/), [README](games/shardlands/README.md).
 
 ## The games of the old platform
 

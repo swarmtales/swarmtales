@@ -1,0 +1,66 @@
+{
+	"name": "@swarmtales/mechanic-places",
+	"version": "0.1.0",
+	"description": "Mechanic: a map of places joined by roads, with travel, talk by place, marks and letters",
+	"type": "module",
+	"license": "LicenseRef-SUL-1.0",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/swarmtales/swarmtales.git",
+		"directory": "mechanics/places"
+	},
+	"engines": {
+		"node": ">=22.19"
+	},
+	"sideEffects": false,
+	"swarmtales": {
+		"kind": "mechanic",
+		"class": "game",
+		"layer": "L3",
+		"mechanics": [
+			"places"
+		]
+	},
+	"exports": {
+		".": {
+			"development": "./src/index.ts",
+			"types": "./dist/index.d.ts",
+			"default": "./dist/index.js"
+		},
+		"./contract": {
+			"development": "./src/contract.ts",
+			"types": "./dist/contract.d.ts",
+			"default": "./dist/contract.js"
+		}
+	},
+	"publishConfig": {
+		"exports": {
+			".": {
+				"types": "./dist/index.d.ts",
+				"default": "./dist/index.js"
+			},
+			"./contract": {
+				"types": "./dist/contract.d.ts",
+				"default": "./dist/contract.js"
+			}
+		}
+	},
+	"files": [
+		"dist",
+		"prompts",
+		"mechanic-places.api.md"
+	],
+	"scripts": {
+		"build": "tsdown",
+		"api": "node ../../scripts/api-report.ts",
+		"api:update": "node ../../scripts/api-report.ts --update"
+	},
+	"dependencies": {
+		"@swarmtales/contracts": "workspace:*",
+		"@swarmtales/sdk": "workspace:*",
+		"typebox": "1.3.27"
+	},
+	"devDependencies": {
+		"@swarmtales/testkit": "workspace:*"
+	}
+}

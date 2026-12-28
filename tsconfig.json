@@ -154,6 +154,21 @@
 			"path": "mechanics/market"
 		},
 		{
+			"path": "mechanics/places"
+		},
+		{
+			"path": "mechanics/quests"
+		},
+		{
+			"path": "mechanics/reckoning"
+		},
+		{
+			"path": "mechanics/omens"
+		},
+		{
+			"path": "games/shardlands"
+		},
+		{
 			"path": "mechanics/petitions"
 		},
 		{

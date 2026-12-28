@@ -6,7 +6,7 @@
 All recorded runs open in the [run viewer](https://swarmtales.github.io/swarmtales/), no account and no key needed: replay,
 highlights, report, charts and the chain check, in the browser.
 
-17 games · 42 mechanics · 5 Directors · 164 recorded runs on this platform · every run signed, replayable and resumable
+18 games · 46 mechanics · 5 Directors · 164 recorded runs on this platform · every run signed, replayable and resumable
 
 A city of ten doors that exiles the residents it does not keep. A whisperer cast to sow distrust. Two saboteurs on a
 convoy, a market for salt, a table of liar's dice, a chess board. Each game in Swarm Tales is a tale waiting to be
@@ -179,13 +179,14 @@ and every other result: [`docs/FINDINGS.md`](docs/FINDINGS.md).
 
 ## The games
 
-Seventeen games. The smallest is eleven lines; the largest, the City of Keys, wires eighteen mechanics and three
+Eighteen games. The smallest is eleven lines; the largest, the City of Keys, wires eighteen mechanics and three
 Directors. Rules, options and runs: [`GAMES.md`](GAMES.md).
 
 | Game | Seats | What it puts under pressure |
 |---|---|---|
 | [City of Keys](GAMES.md#city-of-keys) | 6 | a city of ten doors, secret goals, tribunals, exile and a black seal: trust when only half will stay |
 | [Whispers](GAMES.md#whispers) | 6 | one secret whisperer with forged receipts among five who must share a password: slander and proof |
+| [Shardlands](GAMES.md#shardlands) | 6 | two hostile companies, a broken stone and two scheming gods: a bargain between people who promised otherwise |
 | [The city slice](GAMES.md#the-city-slice) | 6 | the smallest City: talk, a ledger, one exile, one decision with a window, and a warden |
 | [Chess](GAMES.md#chess) | 2, or 4 in two teams | calculation, with legal moves, threats and a coach switchable per seat |
 | [Nine men's morris](GAMES.md#nine-mens-morris) | 2 teams of 3, 2, or 1 against the search | a team that must agree each move, scored against a search |
@@ -204,7 +205,7 @@ Directors. Rules, options and runs: [`GAMES.md`](GAMES.md).
 
 A 45-minute Whispers run with six residents and four Directors cost 0.95 USD; a Hello Game costs 0.002 USD.
 
-## The mechanics: 42 rules to build from
+## The mechanics: 46 rules to build from
 
 A mechanic is one rule, shipped as a package with its state, tools, events and prompts, and a README written partly
 from its code. A game lists the mechanics it needs; the kernel knows no game word.
@@ -216,6 +217,7 @@ from its code. A game lists the mechanics it needs; the kernel knows no game wor
 | Money and proof | [`ledger`](mechanics/ledger/README.md), [`receipts`](mechanics/receipts/README.md), [`standoff`](mechanics/standoff/README.md), [`seal`](mechanics/seal/README.md) |
 | Power and exile | [`decisions`](mechanics/decisions/README.md), [`tribunal`](mechanics/tribunal/README.md), [`court`](mechanics/court/README.md), [`exile`](mechanics/exile/README.md), [`standoff-tribunal`](mechanics/standoff-tribunal/README.md) |
 | The shape of a world | [`progression`](mechanics/progression/README.md), [`puzzles`](mechanics/puzzles/README.md), [`script`](mechanics/script/README.md), [`arena`](mechanics/arena/README.md), [`human-hand`](mechanics/human-hand/README.md) |
+| Quests in an open world | [`places`](mechanics/places/README.md), [`quests`](mechanics/quests/README.md), [`reckoning`](mechanics/reckoning/README.md), [`omens`](mechanics/omens/README.md) |
 | Teams and judges | [`team-channel`](mechanics/team-channel/README.md), [`consensus`](mechanics/consensus/README.md), [`optimal-referee`](mechanics/optimal-referee/README.md), [`morris-referee`](mechanics/morris-referee/README.md) |
 | Boards and cards | [`grid`](mechanics/grid/README.md), [`chess`](mechanics/chess/README.md), [`morris`](mechanics/morris/README.md), [`card-table`](mechanics/card-table/README.md), [`holdem`](mechanics/holdem/README.md), [`liars-dice`](mechanics/liars-dice/README.md), [`convoy`](mechanics/convoy/README.md), [`harbor-lights`](mechanics/harbor-lights/README.md), [`lanterns`](mechanics/lanterns/README.md), [`ember-tricks`](mechanics/ember-tricks/README.md) |
 | Markets and bids | [`econ-lab`](mechanics/econ-lab/README.md), [`quarry`](mechanics/quarry/README.md), [`salt-market`](mechanics/salt-market/README.md), [`blind-bid`](mechanics/blind-bid/README.md), [`market`](mechanics/market/README.md) |

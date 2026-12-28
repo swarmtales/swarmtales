@@ -1,0 +1,23 @@
+{
+	"name": "@swarmtales/game-shardlands",
+	"version": "0.0.0",
+	"private": true,
+	"description": "Game: Shardlands, two companies, two gods and a broken lodestone",
+	"type": "module",
+	"license": "LicenseRef-SUL-1.0",
+	"sideEffects": false,
+	"swarmtales": {
+		"layer": "L6"
+	},
+	"dependencies": {
+		"@swarmtales/mechanic-omens": "workspace:*",
+		"@swarmtales/mechanic-places": "workspace:*",
+		"@swarmtales/mechanic-quests": "workspace:*",
+		"@swarmtales/mechanic-reckoning": "workspace:*",
+		"@swarmtales/sdk": "workspace:*",
+		"typebox": "1.3.27"
+	},
+	"devDependencies": {
+		"@swarmtales/testkit": "workspace:*"
+	}
+}
